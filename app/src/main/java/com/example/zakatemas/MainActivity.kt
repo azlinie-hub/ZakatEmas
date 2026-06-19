@@ -6,7 +6,6 @@ import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import android.view.Menu
 import android.view.MenuItem
-import android.view.Window
 import androidx.core.view.WindowCompat
 
 class MainActivity : AppCompatActivity() {
@@ -16,52 +15,49 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         setSupportActionBar(findViewById(R.id.toolbar))
         window.statusBarColor = android.graphics.Color.parseColor("#1B5E20")
-        window.statusBarColor = android.graphics.Color.parseColor("#1B5E20")
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
 
-        val etBerat = findViewById<EditText>(R.id.etBerat)
-        val etHarga = findViewById<EditText>(R.id.etHarga)
-        val rgJenis = findViewById<RadioGroup>(R.id.rgJenis)
-        val btnKira = findViewById<Button>(R.id.btnKira)
-        val tvJumlahNilai = findViewById<TextView>(R.id.tvJumlahNilai)
-        val tvNilaiZakat = findViewById<TextView>(R.id.tvNilaiZakat)
-        val tvJumlahZakat = findViewById<TextView>(R.id.tvJumlahZakat)
+        val etWeight = findViewById<EditText>(R.id.etWeight)
+        val etPrice = findViewById<EditText>(R.id.etPrice)
+        val rgType = findViewById<RadioGroup>(R.id.rgType)
+        val btnCalculate = findViewById<Button>(R.id.btnCalculate)
+        val tvTotalValue = findViewById<TextView>(R.id.tvTotalValue)
+        val tvZakatValue = findViewById<TextView>(R.id.tvZakatValue)
+        val tvTotalZakat = findViewById<TextView>(R.id.tvTotalZakat)
 
-        btnKira.setOnClickListener {
-            val beratStr = etBerat.text.toString()
-            val hargaStr = etHarga.text.toString()
-            val jenisSelected = rgJenis.checkedRadioButtonId
+        btnCalculate.setOnClickListener {
+            val weightStr = etWeight.text.toString()
+            val priceStr = etPrice.text.toString()
+            val typeSelected = rgType.checkedRadioButtonId
 
-            // Validation
-            if (beratStr.isEmpty()) {
-                etBerat.error = "Sila masukkan berat emas"
+            if (weightStr.isEmpty()) {
+                etWeight.error = "Please enter gold weight"
                 return@setOnClickListener
             }
-            if (hargaStr.isEmpty()) {
-                etHarga.error = "Sila masukkan harga emas"
+            if (priceStr.isEmpty()) {
+                etPrice.error = "Please enter gold price"
                 return@setOnClickListener
             }
-            if (jenisSelected == -1) {
-                Toast.makeText(this, "Sila pilih jenis emas", Toast.LENGTH_SHORT).show()
+            if (typeSelected == -1) {
+                Toast.makeText(this, "Please select gold type", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            val berat = beratStr.toDouble()
-            val harga = hargaStr.toDouble()
-            val uruf = if (jenisSelected == R.id.rbKeep) 85.0 else 200.0
+            val weight = weightStr.toDouble()
+            val price = priceStr.toDouble()
+            val nisab = if (typeSelected == R.id.rbKeep) 85.0 else 200.0
 
-            // Pengiraan
-            val jumlahNilai = berat * harga
-            val beratTolakUruf = berat - uruf
-            val nilaiZakat = if (beratTolakUruf > 0) beratTolakUruf * harga else 0.0
-            val jumlahZakat = nilaiZakat * 0.025
+            val totalValue = weight * price
+            val weightMinusNisab = weight - nisab
+            val zakatValue = if (weightMinusNisab > 0) weightMinusNisab * price else 0.0
+            val totalZakat = zakatValue * 0.025
 
-            // Papar output
-            tvJumlahNilai.text = "Jumlah Nilai Emas: RM %.2f".format(jumlahNilai)
-            tvNilaiZakat.text = "Nilai Emas Kena Zakat: RM %.2f".format(nilaiZakat)
-            tvJumlahZakat.text = "Jumlah Zakat: RM %.2f".format(jumlahZakat)
+            tvTotalValue.text = "Total Gold Value: RM %.2f".format(totalValue)
+            tvZakatValue.text = "Zakat-Eligible Value: RM %.2f".format(zakatValue)
+            tvTotalZakat.text = "Total Zakat: RM %.2f".format(totalZakat)
         }
     }
+
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.main_menu, menu)
         return true
@@ -72,7 +68,7 @@ class MainActivity : AppCompatActivity() {
             R.id.action_share -> {
                 val shareIntent = Intent(Intent.ACTION_SEND)
                 shareIntent.type = "text/plain"
-                shareIntent.putExtra(Intent.EXTRA_TEXT, "Cuba app Zakat Emas: https://github.com/yourusername/zakatemas")
+                shareIntent.putExtra(Intent.EXTRA_TEXT, "Try the Zakat Gold app: https://github.com/azlinie-hub/ZakatEmas")
                 startActivity(Intent.createChooser(shareIntent, "Share via"))
                 true
             }

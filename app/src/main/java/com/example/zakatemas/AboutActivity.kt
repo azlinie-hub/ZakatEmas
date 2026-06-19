@@ -15,7 +15,7 @@ class AboutActivity : AppCompatActivity() {
         val tvWebsite = findViewById<TextView>(R.id.tvWebsite)
 
         tvWebsite.setOnClickListener {
-            val url = "https://github.com/yourusername/zakatemas" // TUKAR ikut GitHub korang
+            val url = "https://github.com/azlinie-hub/ZakatEmas"
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
             startActivity(intent)
         }

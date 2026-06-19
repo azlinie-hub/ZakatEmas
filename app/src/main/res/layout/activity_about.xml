@@ -10,32 +10,29 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- App Name -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Zakat Emas"
+            android:text="Zakat Gold"
             android:textSize="26sp"
             android:textStyle="bold"
             android:textColor="#1B5E20"
             android:gravity="center"
             android:paddingBottom="8dp"/>
 
-        <!-- Version -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Versi 1.0"
+            android:text="Version 1.0"
             android:textSize="14sp"
             android:textColor="#888888"
             android:gravity="center"
             android:paddingBottom="24dp"/>
 
-        <!-- Developer Info -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Maklumat Pembangun"
+            android:text="Developer Information"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="#2E7D32"
@@ -44,7 +41,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Nama: (TUAN AZLINIE MOHD ASRI)"
+            android:text="Name: TUAN AZLINIE MOHD ASRI"
             android:textSize="16sp"
             android:textColor="#333333"
             android:paddingBottom="4dp"/>
@@ -52,7 +49,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="No. Matrik: (2024776455)"
+            android:text="Matric No: 2024776455"
             android:textSize="16sp"
             android:textColor="#333333"
             android:paddingBottom="4dp"/>
@@ -60,27 +57,25 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Kursus: Mobile Technology"
+            android:text="Course: Mobile Technology"
             android:textSize="16sp"
             android:textColor="#333333"
             android:paddingBottom="24dp"/>
 
-        <!-- Copyright -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="© 2026 (TUAN AZLINIE MOHD ASRI). All rights reserved."
+            android:text="© 2026 TUAN AZLINIE MOHD ASRI. All rights reserved."
             android:textSize="14sp"
             android:textColor="#555555"
             android:gravity="center"
             android:paddingBottom="16dp"/>
 
-        <!-- Clickable URL -->
         <TextView
             android:id="@+id/tvWebsite"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Lawati Laman Web Aplikasi"
+            android:text="Visit App Repository"
             android:textSize="16sp"
             android:textColor="#1565C0"
             android:gravity="center"

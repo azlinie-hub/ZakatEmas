@@ -25,45 +25,42 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Title -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Kalkulator Zakat Emas"
+                android:text="Gold Zakat Calculator"
                 android:textSize="22sp"
                 android:textStyle="bold"
                 android:textColor="#1B5E20"
                 android:gravity="center"
                 android:paddingBottom="16dp"/>
 
-            <!-- Input: Berat Emas -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Berat Emas (gram)"
+                android:text="Gold Weight (gram)"
                 android:textStyle="bold"
                 android:textColor="#2E7D32"/>
 
             <EditText
-                android:id="@+id/etBerat"
+                android:id="@+id/etWeight"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Contoh: 100"
+                android:hint="Example: 100"
                 android:inputType="numberDecimal"
                 android:background="@drawable/input_background"
                 android:padding="12dp"
                 android:layout_marginBottom="12dp"/>
 
-            <!-- Input: Jenis Emas -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Jenis Emas"
+                android:text="Gold Type"
                 android:textStyle="bold"
                 android:textColor="#2E7D32"/>
 
             <RadioGroup
-                android:id="@+id/rgJenis"
+                android:id="@+id/rgType"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -73,70 +70,67 @@
                     android:id="@+id/rbKeep"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Simpan (Keep)"
+                    android:text="Keep"
                     android:textColor="#1B5E20"/>
 
                 <RadioButton
                     android:id="@+id/rbWear"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Pakai (Wear)"
+                    android:text="Wear"
                     android:textColor="#1B5E20"
                     android:layout_marginStart="16dp"/>
             </RadioGroup>
 
-            <!-- Input: Harga Emas -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Harga Emas Semasa (RM/gram)"
+                android:text="Current Gold Price (RM/gram)"
                 android:textStyle="bold"
                 android:textColor="#2E7D32"/>
 
             <EditText
-                android:id="@+id/etHarga"
+                android:id="@+id/etPrice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Contoh: 280"
+                android:hint="Example: 280"
                 android:inputType="numberDecimal"
                 android:background="@drawable/input_background"
                 android:padding="12dp"
                 android:layout_marginBottom="16dp"/>
 
-            <!-- Button Kira -->
             <Button
-                android:id="@+id/btnKira"
+                android:id="@+id/btnCalculate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Kira Zakat"
+                android:text="Calculate Zakat"
                 android:backgroundTint="#1B5E20"
                 android:textColor="#FFFFFF"
                 android:layout_marginBottom="16dp"/>
 
-            <!-- Output -->
             <TextView
-                android:id="@+id/tvJumlahNilai"
+                android:id="@+id/tvTotalValue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Jumlah Nilai Emas: -"
+                android:text="Total Gold Value: -"
                 android:textSize="16sp"
                 android:textColor="#333333"
                 android:padding="8dp"/>
 
             <TextView
-                android:id="@+id/tvNilaiZakat"
+                android:id="@+id/tvZakatValue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Nilai Emas Kena Zakat: -"
+                android:text="Zakat-Eligible Value: -"
                 android:textSize="16sp"
                 android:textColor="#333333"
                 android:padding="8dp"/>
 
             <TextView
-                android:id="@+id/tvJumlahZakat"
+                android:id="@+id/tvTotalZakat"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Jumlah Zakat: -"
+                android:text="Total Zakat: -"
                 android:textSize="16sp"
                 android:textColor="#1B5E20"
                 android:textStyle="bold"
